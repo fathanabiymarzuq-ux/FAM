@@ -1,1 +1,186 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kuis Bahasa Inggris</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0f4f8;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 15px;
+        }
+        .quiz-container {
+            background: #ffffff;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 450px;
+        }
+        h2 {
+            color: #1e293b;
+            margin-top: 0;
+            font-size: 20px;
+        }
+        .question {
+            font-size: 17px;
+            color: #334155;
+            margin-bottom: 20px;
+            font-weight: 500;
+        }
+        .btn-option {
+            display: block;
+            width: 100%;
+            padding: 12px 15px;
+            margin: 10px 0;
+            text-align: left;
+            background-color: #f8fafc;
+            border: 2px solid #cbd5e1;
+            border-radius: 10px;
+            font-size: 15px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .btn-option:hover {
+            background-color: #e2e8f0;
+        }
+        .correct {
+            background-color: #dcfce7 !important;
+            border-color: #22c55e !important;
+            color: #166534;
+            font-weight: bold;
+        }
+        .wrong {
+            background-color: #fee2e2 !important;
+            border-color: #ef4444 !important;
+            color: #991b1b;
+        }
+        #next-btn {
+            display: none;
+            width: 100%;
+            padding: 12px;
+            margin-top: 15px;
+            background-color: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .score-box {
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+<div class="quiz-container" id="quiz">
+    <h2>Kuis Bahasa Inggris</h2>
+    <div id="question-area">
+        <p class="question" id="question-text">Memuat soal...</p>
+        <div id="options-container"></div>
+        <button id="next-btn" onclick="nextQuestion()">Soal Berikutnya</button>
+    </div>
+</div>
+
+<script>
+    // Kamu bisa ganti atau tambah soal di bagian ini
+    const questions = [
+        {
+            question: "1. She ___ to school every morning.",
+            options: ["go", "goes", "going", "gone"],
+            answer: 1 // Urutan jawaban benar (0=A, 1=B, 2=C, 3=D)
+        },
+        {
+            question: "2. What is the past tense (Verb 2) of 'Eat'?",
+            options: ["Eated", "Eaten", "Ate", "Eating"],
+            answer: 2
+        },
+        {
+            question: "3. 'Brave' in Indonesian means...",
+            options: ["Takut", "Malas", "Pintar", "Berani"],
+            answer: 3
+        },
+        {
+            question: "4. They ___ playing football right now.",
+            options: ["is", "am", "are", "was"],
+            answer: 2
+        },
+        {
+            question: "5. Which one is a fruit?",
+            options: ["Carrot", "Spinach", "Pineapple", "Cabbage"],
+            answer: 2
+        }
+    ];
+
+    let currentQuestion = 0;
+    let score = 0;
+
+    function loadQuestion() {
+        const q = questions[currentQuestion];
+        document.getElementById("question-text").innerText = q.question;
+        const optionsContainer = document.getElementById("options-container");
+        optionsContainer.innerHTML = "";
+        document.getElementById("next-btn").style.display = "none";
+
+        q.options.forEach((option, index) => {
+            const button = document.createElement("button");
+            button.innerText = option;
+            button.classList.add("btn-option");
+            button.onclick = () => selectAnswer(index, button);
+            optionsContainer.appendChild(button);
+        });
+    }
+
+    function selectAnswer(selectedIndex, button) {
+        const q = questions[currentQuestion];
+        const buttons = document.querySelectorAll(".btn-option");
+        
+        buttons.forEach(btn => btn.disabled = true);
+
+        if (selectedIndex === q.answer) {
+            button.classList.add("correct");
+            score++;
+        } else {
+            button.classList.add("wrong");
+            buttons[q.answer].classList.add("correct");
+        }
+
+        document.getElementById("next-btn").style.display = "block";
+    }
+
+    function nextQuestion() {
+        currentQuestion++;
+        if (currentQuestion < questions.length) {
+            loadQuestion();
+        } else {
+            showResult();
+        }
+    }
+
+    function showResult() {
+        const quizContainer = document.getElementById("quiz");
+        const finalScore = Math.round((score / questions.length) * 100);
+        quizContainer.innerHTML = `
+            <div class="score-box">
+                <h2>Kuis Selesai!</h2>
+                <p style="font-size: 18px;">Benar: <b>${score}</b> dari <b>${questions.length}</b> soal</p>
+                <p style="font-size: 24px; color: #2563eb; font-weight: bold;">Skor: ${finalScore}</p>
+                <button id="next-btn" style="display:block;" onclick="location.reload()">Ulangi Kuis</button>
+            </div>
+        `;
+    }
+
+    loadQuestion();
+</script>
+
+</body>
+</html>
 
